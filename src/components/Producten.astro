@@ -1,4 +1,6 @@
 ---
+import { site } from '../data/site';
+
 type Product = {
   naam: string;
   status: 'nu' | 'later';
@@ -6,6 +8,7 @@ type Product = {
   tekst: string;
   punten?: string[];
   icoon: string;
+  link?: { href: string; tekst: string };
 };
 
 const producten: Product[] = [
@@ -15,6 +18,7 @@ const producten: Product[] = [
     label: 'Nu beschikbaar',
     tekst: 'Financiële haalbaarheid en woonwensen in één overzicht.',
     punten: ['Intake van de klantsituatie', 'Wat kun je lenen? en Wat wil je lenen?', 'Snel rekenen, zonder volledige intake'],
+    link: { href: site.appUrl, tekst: 'Open de oriëntatietool' },
     icoon: '<rect width="72" height="72" rx="14" fill="#E4F0F2"/><path d="M20 52 V40 M30 52 V32 M40 52 V36 M50 52 V22" stroke="#13748B" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="22" r="5" fill="#F2E4D2" stroke="#08223B" stroke-width="2"/>',
   },
   {
@@ -56,6 +60,7 @@ const producten: Product[] = [
             <h3>{p.naam}</h3>
             <p>{p.tekst}</p>
             {p.punten && <ul>{p.punten.map((punt) => <li>{punt}</li>)}</ul>}
+            {p.link && <a class="knop" href={p.link.href}>{p.link.tekst}</a>}
           </div>
         </article>
       ))}
@@ -75,6 +80,7 @@ const producten: Product[] = [
   .later .label{background:var(--zand);color:#6B4F2A}
   h3{margin-bottom:6px}
   p{color:var(--grijs)}
+  .product .knop{margin-top:20px}
   ul{margin:12px 0 0;padding-left:20px;color:var(--grijs)}
   @media(max-width:900px){.kop2{grid-template-columns:minmax(0,1fr);gap:12px}}
   @media(max-width:760px){.producten{grid-template-columns:minmax(0,1fr)}}
