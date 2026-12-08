@@ -1,0 +1,76 @@
+---
+---
+<section class="band hero-band">
+  <div class="wrap hero">
+    <div class="tekst">
+      <h1>Meer inzicht. Beter advies.</h1>
+      <p class="intro">Finbaken maakt software voor financieel adviseurs. Ontwikkeld vanuit de adviespraktijk, zodat u in het eerste gesprek al ziet wat haalbaar is en wat uw klant wil.</p>
+      <div class="knoppen">
+        <a class="knop" href="#producten">Bekijk de producten</a>
+        <a class="knop licht" href="#contact">Plan een kennismaking</a>
+      </div>
+    </div>
+    <div class="scene">
+      <svg viewBox="0 0 640 470" role="img" aria-label="Vuurtoren met lichtbundel boven de golven">
+        <defs>
+          <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F0F2"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <linearGradient id="licht" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2E4D2" stop-opacity="1"/><stop offset="1" stop-color="#F2E4D2" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lichtL" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#F2E4D2"/><stop offset="1" stop-color="#F2E4D2" stop-opacity="0"/></linearGradient>
+          <linearGradient id="zee1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13748B"/><stop offset="1" stop-color="#0F5F73"/></linearGradient>
+          <linearGradient id="zee2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3A5C"/><stop offset="1" stop-color="#08223B"/></linearGradient>
+          <clipPath id="toren"><path d="M170 175 L232 175 L254 400 L148 400 Z"/></clipPath>
+        </defs>
+        <path d="M30 470 V90 Q30 30 90 30 H600 Q640 30 640 70 V470 Z" fill="url(#lucht)"/>
+        <path d="M80 150 A170 170 0 0 1 340 60" fill="none" stroke="#13748B" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+        <g class="bundel"><path d="M220 140 L640 40 L640 250 Z" fill="url(#licht)"/><path d="M182 140 L40 108 L40 172 Z" fill="url(#lichtL)" opacity=".8"/></g>
+        <g fill="#13748B"><rect x="290" y="330" width="40" height="80" rx="3"/><rect x="345" y="290" width="40" height="120" rx="3"/><rect x="400" y="245" width="40" height="165" rx="3"/><rect x="455" y="200" width="40" height="210" rx="3" fill="#0F5F73"/></g>
+        <g fill="#fff" opacity=".22"><rect x="290" y="330" width="8" height="80"/><rect x="345" y="290" width="8" height="120"/><rect x="400" y="245" width="8" height="165"/><rect x="455" y="200" width="8" height="210"/></g>
+        <path d="M170 175 L232 175 L254 400 L148 400 Z" fill="#08223B"/>
+        <g clip-path="url(#toren)" fill="#fff"><path d="M140 265 L260 215 L260 250 L140 300 Z" opacity=".92"/><path d="M140 345 L260 295 L260 325 L140 375 Z" opacity=".92"/><path d="M201 170 L260 170 L260 400 L228 400 Z" fill="#000" opacity=".18"/></g>
+        <rect x="160" y="160" width="82" height="18" rx="3" fill="#08223B"/>
+        <rect x="172" y="112" width="58" height="48" rx="3" fill="#0E3A5C"/>
+        <rect x="181" y="119" width="40" height="36" rx="2" fill="#F2E4D2"/>
+        <circle cx="201" cy="137" r="11" fill="#fff"/>
+        <path d="M166 114 L201 86 L236 114 Z" fill="#08223B"/>
+        <circle cx="201" cy="80" r="7" fill="#08223B"/>
+        <path d="M0 408 C120 380 220 430 340 405 C460 380 560 395 640 375 V470 H0 Z" fill="url(#zee1)"/>
+        <path d="M0 440 C140 410 260 455 400 432 C500 416 580 425 640 412 V470 H0 Z" fill="url(#zee2)"/>
+        <path d="M60 420 C120 410 170 420 220 414" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/>
+      </svg>
+      <div class="app" role="figure" aria-label="Voorbeeld van de Oriëntatie-app">
+        <div class="kop">Wat kun je lenen? <span>Snel rekenen</span></div>
+        <div class="lijf">
+          <div class="rij">Inkomen aanvrager 1 <b>€ 52.000</b></div>
+          <div class="rij">Inkomen aanvrager 2 <b>€ 38.000</b></div>
+          <div class="rij">Toetsrente <b>5,0%</b></div>
+          <div class="uitkomst"><small>Maximale hypotheek</small><strong>€ 405.000</strong></div>
+          <p class="noot">Voorbeeldbedragen, ter illustratie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-band{padding-bottom:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(32px,5vw,72px)}
+  .tekst{padding-bottom:clamp(32px,5vw,72px)}
+  .intro{font-size:20px;color:var(--grijs);margin:20px 0 32px;max-width:32em}
+  .scene{position:relative;align-self:end}
+  svg{width:100%;height:auto;display:block}
+  .app{position:absolute;right:2%;bottom:6%;width:min(280px,46%);background:#fff;border-radius:12px;box-shadow:0 18px 40px rgba(8,34,59,.22);overflow:hidden;font-size:14px}
+  .kop{background:var(--navy);color:#fff;padding:8px 12px;font-weight:600;display:flex;justify-content:space-between}
+  .kop span{font-weight:400;opacity:.8}
+  .lijf{padding:12px}
+  .rij{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--kader)}
+  .rij b{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .uitkomst{margin-top:10px;background:var(--licht);border-radius:8px;padding:10px 12px}
+  .uitkomst small{display:block;color:var(--petrol-t);font-size:13px}
+  .uitkomst strong{font:600 24px/1.2 Poppins,sans-serif;color:var(--navy)}
+  .noot{font-size:13px;color:var(--grijs);margin-top:8px}
+  @keyframes zwaai{0%,100%{opacity:.55}50%{opacity:.95}}
+  .bundel{animation:zwaai 6s ease-in-out infinite}
+  @media(prefers-reduced-motion:reduce){.bundel{animation:none}}
+  @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.tekst{padding-bottom:0}.app{width:min(270px,62%);right:3%}}
+  @media(max-width:480px){.intro{font-size:18px}.app{position:relative;right:auto;bottom:auto;width:auto;margin:-40px 16px 0}}
+</style>

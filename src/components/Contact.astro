@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+---
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Kennismaken?</h2>
+      <p class="uitleg">Wilt u zien hoe Finbaken in uw kantoor werkt? Bel gerust voor een korte kennismaking of een demonstratie.</p>
+      <div class="knoppen"><a class="knop" href={site.telefoon.link}>Bel {site.telefoon.weergave}</a></div>
+    </div>
+    <dl class="gegevens">
+      <div><dt>Bedrijf</dt><dd>{site.naam}, {site.eigenaar}</dd></div>
+      <div><dt>Adres</dt><dd>{site.adres.straat}<br />{site.adres.plaats}</dd></div>
+      <div><dt>Telefoon</dt><dd><a href={site.telefoon.link}>{site.telefoon.weergave}</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  .uitleg{color:var(--grijs);margin-top:16px}
+  .knoppen{margin-top:28px}
+  .gegevens{background:var(--navy);color:#fff;border-radius:16px;padding:32px;display:grid;gap:18px;margin:0}
+  dt{font-size:14px;color:#9FC3CF}
+  dd{margin:2px 0 0;font-size:19px}
+  .gegevens a{color:#fff;white-space:nowrap}
+  @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>

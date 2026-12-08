@@ -1,0 +1,23 @@
+---
+const punten = [
+  { titel: 'Ontwikkeld vanuit de praktijk', tekst: 'Gemaakt door een financieel planner, voor de vragen die adviseurs elke dag krijgen.' },
+  { titel: 'Actuele normen', tekst: 'Leennormen, tabellen en percentages worden centraal bijgehouden. U rekent altijd met de regels van dit jaar.' },
+  { titel: 'Klantgegevens blijven bij u', tekst: 'De berekeningen draaien in uw eigen browser. Er wordt niets verstuurd of opgeslagen.' },
+];
+---
+<section class="band zee" aria-label="Waarom Finbaken">
+  <div class="wrap">
+    {punten.map((p) => (
+      <div class="punt"><h3>{p.titel}</h3><p>{p.tekst}</p></div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .zee{background:var(--navy);color:#fff}
+  .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  h3{color:#fff;margin-bottom:8px;font-size:19px}
+  p{color:#C9D6E0}
+  .punt{border-top:2px solid var(--petrol);padding-top:16px}
+  @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>

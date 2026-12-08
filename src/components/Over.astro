@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+
+const stappen = [
+  { titel: 'Eerst het gesprek', tekst: 'Met de oriëntatie ziet u samen met de klant wat haalbaar is, nog voordat er een dossier is.' },
+  { titel: 'Dan het advies', tekst: 'De vastgelegde gegevens gaan mee naar de volgende stap. Niets dubbel invoeren.' },
+  { titel: 'Altijd controleerbaar', tekst: 'Elke berekening is na te rekenen en volgt de geldende normen van het jaar.' },
+];
+---
+<section class="band over" id="over">
+  <div class="wrap">
+    <div>
+      <h2>Ontwikkeld vanuit de adviespraktijk</h2>
+      <p>Finbaken is opgezet door {site.eigenaar}, financieel planner. De hulpmiddelen zijn ontstaan in de eigen adviespraktijk, eerst als rekenmodellen in Excel, nu als software die overal werkt.</p>
+      <p>Het uitgangspunt is eenvoudig: een adviseur moet snel en betrouwbaar kunnen laten zien wat er kan, in taal die de klant begrijpt.</p>
+    </div>
+    <ol class="stappen">
+      {stappen.map((s) => <li><b>{s.titel}</b>{s.tekst}</li>)}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .over{background:var(--zand)}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px)}
+  p{margin-top:16px;color:#2A3742}
+  .stappen{display:grid;gap:18px;list-style:none;margin:0;padding:0}
+  li{background:#fff;border-radius:12px;padding:20px 22px}
+  b{display:block;font-family:Poppins,sans-serif;font-weight:600;margin-bottom:4px}
+  @media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>

@@ -1,0 +1,82 @@
+---
+type Product = {
+  naam: string;
+  status: 'nu' | 'later';
+  label: string;
+  tekst: string;
+  punten?: string[];
+  icoon: string;
+};
+
+const producten: Product[] = [
+  {
+    naam: 'Oriëntatie',
+    status: 'nu',
+    label: 'Nu beschikbaar',
+    tekst: 'Financiële haalbaarheid en woonwensen in één overzicht.',
+    punten: ['Intake van de klantsituatie', 'Wat kun je lenen? en Wat wil je lenen?', 'Snel rekenen, zonder volledige intake'],
+    icoon: '<rect width="72" height="72" rx="14" fill="#E4F0F2"/><path d="M20 52 V40 M30 52 V32 M40 52 V36 M50 52 V22" stroke="#13748B" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="22" r="5" fill="#F2E4D2" stroke="#08223B" stroke-width="2"/>',
+  },
+  {
+    naam: 'Rapportage',
+    status: 'nu',
+    label: 'In gebruik',
+    tekst: 'Heldere adviesrapporten, opgebouwd uit de gegevens die u al hebt vastgelegd.',
+    punten: ['Vaste opbouw, in uw eigen huisstijl', 'Minder knippen en plakken'],
+    icoon: '<rect width="72" height="72" rx="14" fill="#E4F0F2"/><path d="M22 14 H44 L54 24 V58 H22 Z" fill="#fff" stroke="#08223B" stroke-width="3" stroke-linejoin="round"/><path d="M29 32 H47 M29 39 H47 M29 46 H40" stroke="#13748B" stroke-width="3" stroke-linecap="round"/>',
+  },
+  {
+    naam: 'Hypotheken',
+    status: 'later',
+    label: 'Binnenkort',
+    tekst: "Van oriëntatie naar een uitgewerkt hypotheekadvies, met maandlasten en scenario's.",
+    icoon: '<rect width="72" height="72" rx="14" fill="#F5F7FA"/><path d="M16 36 L36 18 L56 36 V56 H16 Z" fill="#fff" stroke="#08223B" stroke-width="3" stroke-linejoin="round"/><rect x="31" y="42" width="10" height="14" fill="#13748B"/>',
+  },
+  {
+    naam: 'Planning',
+    status: 'later',
+    label: 'Binnenkort',
+    tekst: 'Financiële planning op de lange termijn: pensioen, vermogen en de gevolgen van keuzes.',
+    icoon: '<rect width="72" height="72" rx="14" fill="#F5F7FA"/><path d="M14 52 C26 50 30 30 42 32 C50 33 52 22 58 18" fill="none" stroke="#13748B" stroke-width="4" stroke-linecap="round"/><path d="M14 58 H58" stroke="#08223B" stroke-width="3" stroke-linecap="round"/><circle cx="58" cy="18" r="4" fill="#F2E4D2" stroke="#08223B" stroke-width="2"/>',
+  },
+];
+---
+<section class="band" id="producten">
+  <div class="wrap">
+    <div class="kop2">
+      <h2>Eén reeks hulpmiddelen voor het hele adviestraject</h2>
+      <p>Van het eerste oriënterende gesprek tot het rapport. Elk onderdeel werkt los, en samen sluiten ze op elkaar aan.</p>
+    </div>
+    <div class="producten">
+      {producten.map((p) => (
+        <article class:list={['product', p.status]}>
+          <svg viewBox="0 0 72 72" aria-hidden="true" set:html={p.icoon} />
+          <div>
+            <span class="label">{p.label}</span>
+            <h3>{p.naam}</h3>
+            <p>{p.tekst}</p>
+            {p.punten && <ul>{p.punten.map((punt) => <li>{punt}</li>)}</ul>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .kop2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+  .kop2 p{color:var(--grijs)}
+  .producten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .product{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding:28px;border-radius:12px;background:var(--kader);border:1px solid var(--lijn)}
+  .product.nu{background:#fff;border-color:var(--petrol)}
+  svg{width:72px;height:72px}
+  .label{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+  .nu .label{background:var(--licht);color:var(--petrol-t)}
+  .later .label{background:var(--zand);color:#6B4F2A}
+  h3{margin-bottom:6px}
+  p{color:var(--grijs)}
+  ul{margin:12px 0 0;padding-left:20px;color:var(--grijs)}
+  @media(max-width:900px){.kop2{grid-template-columns:minmax(0,1fr);gap:12px}}
+  @media(max-width:760px){.producten{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:480px){.product{grid-template-columns:minmax(0,1fr)}svg{width:56px;height:56px}}
+</style>

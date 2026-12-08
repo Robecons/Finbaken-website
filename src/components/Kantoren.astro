@@ -1,0 +1,44 @@
+---
+const kantoren = [
+  { kleur: '#08223B', merk: '#13748B', naam: 'Uw kantoor' },
+  { kleur: '#5B2A86', merk: '#5B2A86', naam: 'Ander kantoor' },
+  { kleur: '#2F6B3A', merk: '#2F6B3A', naam: 'Nog een kantoor' },
+];
+---
+<section class="band" id="kantoren">
+  <div class="wrap wit">
+    <div>
+      <h2>In de huisstijl van uw kantoor</h2>
+      <p>Uw klant ziet uw logo, uw kleuren en uw gegevens. Finbaken staat alleen klein onderaan. Zo past de software in uw eigen dienstverlening.</p>
+      <p>Eigen tarieven en kosten stelt u zelf in. De landelijke normen houden wij voor u bij.</p>
+    </div>
+    <div class="kantoren" aria-hidden="true">
+      {kantoren.map((k) => (
+        <div class="kantoor">
+          <div class="balk" style={`background:${k.kleur}`}></div>
+          <div class="in">
+            <span class="merk" style={`background:${k.merk}`}></span>
+            <span class="regels"><i></i><i></i></span>
+            <small>{k.naam}</small>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #kantoren{padding-top:0}
+  .wit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .wit p{color:var(--grijs);margin-top:16px}
+  .kantoren{background:var(--kader);border-radius:16px;padding:24px;display:grid;gap:14px}
+  .kantoor{background:#fff;border-radius:10px;border:1px solid var(--lijn);overflow:hidden}
+  .balk{height:10px}
+  .in{display:flex;align-items:center;gap:14px;padding:14px 16px}
+  .merk{width:40px;height:40px;border-radius:8px;flex:none}
+  .regels{flex:1;display:grid;gap:6px}
+  .regels i{display:block;height:8px;border-radius:4px;background:var(--lijn)}
+  .regels i:first-child{width:55%;background:var(--grijs);opacity:.5}
+  small{font-size:13px;color:var(--grijs);white-space:nowrap}
+  @media(max-width:760px){.wit{grid-template-columns:minmax(0,1fr)}}
+</style>

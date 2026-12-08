@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const jaar = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <img src="/finbaken-logo.webp" alt="Finbaken" width="108" height="36" loading="lazy" />
+    <span>© {jaar} {site.naam} · {site.slogan}</span>
+  </div>
+</footer>
+
+<style>
+  footer{border-top:1px solid var(--lijn);padding:24px max(5vw,16px);font-size:14px;color:var(--grijs)}
+  .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  img{height:36px;width:auto}
+</style>
