@@ -20,7 +20,7 @@ npm run preview  # bekijk de gebouwde site
 | Output directory  | `dist`           |
 | Node-versie       | 22 (zie `.nvmrc`) |
 
-Zet na het koppelen van het domein `site` in `astro.config.mjs` op de definitieve URL.
+Live op https://www.finbaken.nl (Cloudflare Pages-project `finbaken-website`, ook bereikbaar via https://finbaken-website.pages.dev). Elke push naar `main` wordt automatisch gepubliceerd.
 
 ## Structuur
 
